@@ -1,5 +1,5 @@
 const $ = s => document.querySelector(s);
-const api = window.api;
+const api = window.storeApi;
 let db = { products: [], maps: {}, ledger: [] };
 let tab = 'stock', cart = [], msg = '', st = {};
 let draft = { vendor: '', bill: '', date: '', text: '' };
