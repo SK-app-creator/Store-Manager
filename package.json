@@ -1,0 +1,26 @@
+{
+  "name": "store-manager",
+  "version": "1.0.0",
+  "description": "Purchase and stock management",
+  "main": "main.js",
+  "author": "Store",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --publish never"
+  },
+  "dependencies": {
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.store.manager",
+    "productName": "Store Manager",
+    "files": ["main.js", "preload.js", "renderer/**/*", "package.json"],
+    "win": { "target": [{ "target": "nsis", "arch": ["x64"] }] },
+    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true },
+    "mac": { "target": [{ "target": "dmg", "arch": ["x64", "arm64"] }], "identity": null, "category": "public.app-category.business" }
+  }
+}
