@@ -61,3 +61,24 @@ nav button[data-t="log"]{--c:#5c7c2f}nav button[data-t="settings"]{--c:#495057}
 .ptile .badge{background:#fff}
 .ptile .badge.ok{color:#1b7a4b}.ptile .badge.warn{color:#8a5a00}.ptile .badge.low{color:#b3261e}
 .stat{color:#222;border:none}.stat:nth-child(1){background:#c7f9cc}.stat:nth-child(2){background:#ffe08a}.stat:nth-child(3){background:#aeeeff}.stat:nth-child(4){background:#ffb3b3}.stat:nth-child(5){background:#d0c8ff}
+
+/* v3: vivid tiles and hero login */
+.tile{color:#fff}
+.tile h3{color:#fff;font-size:17px;text-shadow:0 1px 3px rgba(0,0,0,.45)}
+.tile p{color:rgba(255,255,255,.95);text-shadow:0 1px 2px rgba(0,0,0,.4)}
+.ptile{color:#fff;box-shadow:0 4px 10px rgba(0,0,0,.25)}
+.ptile h3{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.45)}
+.ptile .big{text-shadow:0 1px 3px rgba(0,0,0,.4)}
+.ptile .mu{color:rgba(255,255,255,.9)}
+.stat{color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+.stat:nth-child(1){background:#2a9d8f}.stat:nth-child(2){background:#e9b000}.stat:nth-child(3){background:#3a6ff7}.stat:nth-child(4){background:#ef233c}.stat:nth-child(5){background:#7209b7}
+.welcome{gap:48px;flex-wrap:wrap;background:radial-gradient(circle at 12% 18%,rgba(247,127,0,.45),transparent 42%),radial-gradient(circle at 88% 85%,rgba(58,111,247,.45),transparent 42%),linear-gradient(135deg,#07142e,#0f3d5e)}
+.hero{text-align:center;color:#fff;max-width:640px}
+.hero .logo.big{height:64px;margin-bottom:18px;border:none;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.hero-title{font-size:clamp(52px,9vw,104px);font-weight:900;letter-spacing:8px;line-height:1;color:#fff;text-shadow:0 4px 18px rgba(0,0,0,.45)}
+.hero-sub{font-size:clamp(18px,2.8vw,30px);font-weight:800;letter-spacing:6px;margin-top:12px;color:#ffb703}
+.hero-tag{margin-top:10px;font-size:16px;letter-spacing:2px;opacity:.85}
+.dots{display:flex;justify-content:center;gap:8px;margin-top:26px;flex-wrap:wrap}
+.dots span{width:18px;height:18px;border-radius:50%;box-shadow:0 2px 6px rgba(0,0,0,.4)}
+.wbox{max-width:340px;padding:26px 28px}
+.wbox h3{margin:0 0 4px;font-size:22px}
