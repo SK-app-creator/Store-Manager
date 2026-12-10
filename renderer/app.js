@@ -16,11 +16,11 @@ async function save() {
 
 /* ---------- lock screen ---------- */
 async function showLock() {
-  const has = (await api.status()).hasPw, L = $('#lock');
+  const has = (await api.status()).hasPw, L = $('#lock'), F = $('#lockform');
   $('#app').hidden = true; L.hidden = false;
-  L.innerHTML = has
-    ? '<h2>Enter password</h2><input id="pw" type="password"><div class="msg" id="lm"></div><button class="p" id="go">Unlock</button>'
-    : '<h2>Create a password</h2><p class="mu">Set a password for this system (6+ characters).</p><input id="pw" type="password" placeholder="New password"><input id="pw2" type="password" placeholder="Repeat password"><div class="msg" id="lm"></div><button class="p" id="go">Save and open</button>';
+  F.innerHTML = has
+    ? '<p class="mu">Please log in to continue</p><input id="pw" type="password" placeholder="Password"><div class="msg" id="lm"></div><button class="p" id="go" style="width:100%">Log in</button>'
+    : '<p class="mu">Create a password for this system (6+ characters)</p><input id="pw" type="password" placeholder="New password"><input id="pw2" type="password" placeholder="Repeat password"><div class="msg" id="lm"></div><button class="p" id="go" style="width:100%">Save and log in</button>';
   const go = async () => {
     const p = $('#pw').value;
     if (has) { if (await api.login(p)) enter(); else $('#lm').textContent = 'Wrong password.'; }
@@ -85,17 +85,17 @@ async function render() {
 function vHome() {
   const s = stock(), by = {}; let attn = 0;
   db.products.forEach(p => { const k = p.category || ''; (by[k] = by[k] || []).push(p.name); if (netS(s[p.name]) <= p.min) attn++; });
-  const mk = (name, icon, label) => { const ns = by[name] || []; const ins = ns.filter(n => netS(s[n]) > 0).length; return `<div class="tile" data-cat="${esc(name)}">${icon}<h3>${esc(label)}</h3><p>${ns.length} items, ${ins} in stock</p></div>`; };
+  const mk = (name, icon, label) => { const ns = by[name] || []; const ins = ns.filter(n => netS(s[n]) > 0).length; const co = CAT.color(name); return `<div class="tile" data-cat="${esc(name)}" style="background:linear-gradient(145deg,${co.c1},${co.c2})"><div class="ic">${icon}</div><h3>${esc(label)}</h3><p>${ns.length} items, ${ins} in stock</p></div>`; };
   let t = CAT.list.map(c => mk(c.name, CAT.icons[c.name], c.name)).join('');
-  if (by['']) t += mk('', '<div style="font-size:48px;height:64px">📦</div>', 'Uncategorised');
+  if (by['']) t += mk('', '<span style="font-size:40px">📦</span>', 'Uncategorised');
   return `<div class="card"><h2>Select a part</h2><p class="mu">${db.products.length ? db.products.length + ' products. ' + attn + ' low or out of stock.' : 'No products yet. Add or import them in the Stock tab.'}</p><div class="grid">${t}</div></div>`;
 }
 function vCat() {
-  const s = stock(), label = nav.cat || 'Uncategorised';
+  const s = stock(), label = nav.cat || 'Uncategorised', co = CAT.color(nav.cat);
   const list = db.products.filter(p => (p.category || '') === nav.cat).map(p => ({ p, net: netS(s[p.name]) }))
     .sort((a, b) => ((b.net > 0) - (a.net > 0)) || a.p.name.localeCompare(b.p.name));
-  const t = list.map(({ p, net }) => { const [lb, cl] = statusOf(net, p.min); return `<div class="ptile ${net <= 0 ? 'out' : ''}" data-prod="${esc(p.name)}" data-n="${esc(p.name.toLowerCase())}"><h3>${esc(p.name)}</h3><div class="big">${net} <span class="mu">${esc(p.unit)}</span></div><span class="badge ${cl}">${lb}</span></div>`; }).join('');
-  return `<button id="back" class="back">← All parts</button><div class="card"><h2>${esc(label)}</h2>${t ? '<input id="q" placeholder="Search in ' + esc(label) + '" style="width:100%;margin-bottom:12px"><div class="grid wide">' + t + '</div>' : '<p class="mu">No products in this category yet.</p>'}</div>`;
+  const t = list.map(({ p, net }, i) => { const [lb, cl] = statusOf(net, p.min); const pc = CAT.list[i % CAT.list.length]; return `<div class="ptile ${net <= 0 ? 'out' : ''}" style="background:linear-gradient(145deg,${pc.c1},${pc.c2})" data-prod="${esc(p.name)}" data-n="${esc(p.name.toLowerCase())}"><h3>${esc(p.name)}</h3><div class="big">${net} <span class="mu">${esc(p.unit)}</span></div><span class="badge ${cl}">${lb}</span></div>`; }).join('');
+  return `<button id="back" class="back">← All parts</button><div class="card" style="border-top:6px solid ${co.c2}"><h2>${esc(label)}</h2>${t ? '<input id="q" placeholder="Search in ' + esc(label) + '" style="width:100%;margin-bottom:12px"><div class="grid wide">' + t + '</div>' : '<p class="mu">No products in this category yet.</p>'}</div>`;
 }
 function vProd() {
   const p = db.products.find(x => x.name === nav.prod);
@@ -107,7 +107,7 @@ function vProd() {
     ? '<p class="low">This removes the product and its entries. Vendor mappings to it are removed too.</p><button id="delc" class="p" style="background:var(--bad);border-color:var(--bad)">Yes, delete permanently</button> <button id="delx">Cancel</button>'
     : '<button id="del">Delete product</button>';
   return `<button id="back" class="back">← Back to ${esc(nav.cat || 'Uncategorised')}</button>
-  <div class="card"><h2>${esc(p.name)}</h2><span class="badge ${cl}">${lb}</span>
+  <div class="card" style="border-top:8px solid ${CAT.color(p.category || '').c1}"><h2>${esc(p.name)}</h2><span class="badge ${cl}">${lb}</span>
   <div class="stats"><div class="stat"><b>${net}</b>Net stock (${esc(p.unit)})</div><div class="stat"><b>${p.min}</b>Reorder level</div><div class="stat"><b>${x.i}</b>Bought</div><div class="stat"><b>${x.o}</b>Dispatched</div><div class="stat"><b>${x.r}</b>Returned</div></div></div>
   <div class="card sc"><h2>Recent movements</h2>${rows ? '<table><tr><th>Date</th><th>Type</th><th>Qty</th><th>Reference</th></tr>' + rows + '</table>' : '<p class="mu">No entries yet.</p>'}</div>
   <div class="card"><h2>Edit product</h2><div class="row"><select id="ec">${catOpts(p.category || '', false)}</select><input id="eu" value="${esc(p.unit)}" placeholder="Unit"><input id="em" type="number" value="${p.min}" placeholder="Reorder level"><button class="p fit" id="sv2">Save</button></div><div class="msg">${esc(msg)}</div>${del}</div>`;
@@ -264,4 +264,5 @@ function bind() {
   on('rest', async () => { const d = await api.restore(); if (d) { db = d; msg = 'Backup restored.'; } render(); });
   on('skey', async () => { await api.setKey(g('key').value.trim()); msg = 'API key saved.'; render(); });
 }
+document.querySelectorAll('img.logo').forEach(im => { const hide = () => { im.style.display = 'none'; }; im.onerror = hide; if (im.complete && im.naturalWidth === 0) hide(); });
 showLock();
