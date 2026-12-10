@@ -21,3 +21,19 @@ th{color:var(--mu);font-weight:600;font-size:13px}
 #lock input{width:100%;margin:6px 0}
 .x{padding:2px 8px;flex:0}
 .fit{flex:0;white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.grid.wide{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.tile{background:#fff;color:#222;border:1px solid #ddd;border-radius:14px;padding:18px 10px;cursor:pointer;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px;transition:.2s}
+.tile:hover{transform:translateY(-3px);box-shadow:0 6px 14px rgba(0,0,0,.18)}
+.tile svg{width:64px;height:64px}
+.tile h3{margin:0;font-size:15px}.tile p{margin:0;font-size:12px;color:#666}
+.ptile{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;cursor:pointer;display:flex;flex-direction:column;gap:6px;min-height:130px}
+.ptile:hover{box-shadow:0 4px 10px rgba(0,0,0,.15)}
+.ptile h3{margin:0;font-size:14px;font-weight:600;overflow-wrap:anywhere}
+.ptile .big{font-size:28px;font-weight:700}
+.ptile.out{opacity:.6}
+.badge{display:inline-block;padding:2px 8px;border-radius:99px;font-size:12px;font-weight:600;border:1px solid currentColor;align-self:flex-start}
+.badge.ok{color:var(--ac)}.badge.warn{color:var(--warn)}.badge.low{color:var(--bad)}
+.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin:12px 0}
+.stat{border:1px solid var(--bd);border-radius:10px;padding:10px}.stat b{display:block;font-size:22px}
+.back{margin-bottom:12px}
