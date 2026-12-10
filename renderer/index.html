@@ -3,14 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'">
-<title>Store Manager</title>
+<title>OMOBIKES Stock Management System</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div id="lock" class="welcome">
+  <div class="hero">
+    <img class="logo big" src="logo.png" alt="">
+    <div class="hero-title">OMOBIKES</div>
+    <div class="hero-sub">STOCK MANAGEMENT SYSTEM</div>
+    <div class="hero-tag">Next Gen Lifestyle Bikes</div>
+    <div class="dots"><span style="background:#ff8c1a"></span><span style="background:#00b4d8"></span><span style="background:#6a994e"></span><span style="background:#3a6ff7"></span><span style="background:#5e60ce"></span><span style="background:#f15bb5"></span><span style="background:#1fb5a9"></span><span style="background:#e9b000"></span><span style="background:#8ac926"></span><span style="background:#ef233c"></span><span style="background:#a47148"></span><span style="background:#6c8aa0"></span><span style="background:#b5179e"></span><span style="background:#5a6169"></span><span style="background:#ff6f61"></span></div>
+  </div>
+  <div class="wbox"><h3>Welcome</h3><div id="lockform"></div></div>
+</div>
 <div class="wrap">
-  <div id="lock" class="card"></div>
   <div id="app" hidden>
-    <header><h1>Store Manager</h1><button id="lk">Lock</button></header>
+    <header><div class="brand"><img class="logo" src="logo.png" alt=""><span>OMOBIKES Stock Management</span></div><button id="lk">Lock</button></header>
     <nav id="nav"></nav>
     <div id="view"></div>
   </div>
