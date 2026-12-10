@@ -1,14 +1,11 @@
-name: Build installers
+name: Build Mac installer (Intel)
 on:
   push:
     branches: [main, master]
   workflow_dispatch:
 jobs:
   build:
-    strategy:
-      matrix:
-        os: [windows-latest, macos-latest]
-    runs-on: ${{ matrix.os }}
+    runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -18,7 +15,5 @@ jobs:
       - run: npm run dist
       - uses: actions/upload-artifact@v4
         with:
-          name: installer-${{ matrix.os }}
-          path: |
-            dist/*.exe
-            dist/*.dmg
+          name: store-manager-mac-intel
+          path: dist/*.dmg
