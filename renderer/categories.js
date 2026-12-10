@@ -171,7 +171,7 @@ const tyreSVG = `<svg viewBox="0 0 60 60" width="32" height="32"><circle cx="30"
 
 
 
-const LIST=[{name:"Gears"},{name:"Stem"},{name:"Fork"},{name:"Wheel"},{name:"Crank"},{name:"Frame"},{name:"Handle Bar"},{name:"Seat Post & Saddle"},{name:"Pedals & Grips"},{name:"Brakes"},{name:"Hubs"},{name:"Chain"},{name:"Cassette"},{name:"Tyres & Tubes"},{name:"Accessories"}];
+const LIST=[{name:"Gears",c1:"#ff8c1a",c2:"#d9480f"},{name:"Stem",c1:"#00b4d8",c2:"#0077b6"},{name:"Fork",c1:"#6a994e",c2:"#386641"},{name:"Wheel",c1:"#3a6ff7",c2:"#1d3fbf"},{name:"Crank",c1:"#5e60ce",c2:"#3a0ca3"},{name:"Frame",c1:"#f15bb5",c2:"#c2187f"},{name:"Handle Bar",c1:"#1fb5a9",c2:"#0e7c86"},{name:"Seat Post & Saddle",c1:"#e9b000",c2:"#b07d00"},{name:"Pedals & Grips",c1:"#8ac926",c2:"#52a000"},{name:"Brakes",c1:"#ef233c",c2:"#a4161a"},{name:"Hubs",c1:"#a47148",c2:"#6f4518"},{name:"Chain",c1:"#6c8aa0",c2:"#34495e"},{name:"Cassette",c1:"#b5179e",c2:"#7209b7"},{name:"Tyres & Tubes",c1:"#5a6169",c2:"#212529"},{name:"Accessories",c1:"#ff6f61",c2:"#d6453a"}];
 const ICONS={"Gears":gearsSVG,"Stem":stemSVG,"Fork":forkSVG,"Wheel":wheelSVG,"Crank":crankSVG,"Frame":frameSVG,"Handle Bar":handlebarSVG,"Seat Post & Saddle":saddleSVG,"Pedals & Grips":pedalSVG,"Brakes":brakesSVG,"Hubs":hubsSVG,"Chain":chainSVG,"Cassette":cassetteSVG,"Tyres & Tubes":tyreSVG,"Accessories":accessoriesSVG};
 const RULES=[
  [/spoke protector|derailleur guard|multi tool/,"Accessories"],
@@ -193,5 +193,6 @@ const RULES=[
  [/gear set|gears set|derailleur|\bfd\b|\brd\b/,"Gears"]
 ];
 function guess(n){const t=String(n).toLowerCase();for(const r of RULES){if(r[0].test(t))return r[1];}return "";}
-window.CAT={list:LIST,icons:ICONS,guess:guess};
+function color(n){return LIST.find(c=>c.name===n)||{c1:"#9aa0a6",c2:"#5f6368"};}
+window.CAT={list:LIST,icons:ICONS,guess:guess,color:color};
 })();
